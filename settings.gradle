@@ -1,0 +1,3 @@
+rootProject.name = 'backend'
+
+include('common', 'game', 'resources', 'avatar', 'inventory', 'to-do')

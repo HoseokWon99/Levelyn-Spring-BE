@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package org.levelyn.game;
+
+message Region {
+  int64 id = 1;
+  string name = 2;
+}
+
+message Monster {
+  int64 id = 1;
+  string name = 2;
+  float hp = 3;
+}
+
+message GetMonsterByRegionIdRequest {
+  int64 region_id = 1;
+}
+
+message GetMonsterByRegionIdResponse {
+  Region region = 1;
+  Monster monster = 2;
+}
+
+service RegionsService {
+  rpc GetMonsterByRegionId(GetMonsterByRegionIdRequest) returns(GetMonsterByRegionIdResponse);
+}
+
+
+

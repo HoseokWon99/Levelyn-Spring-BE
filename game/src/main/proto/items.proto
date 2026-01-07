@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package org.levelyn.game;
+
+import "google/protobuf/empty.proto";
+
+enum ItemType {
+  WEAPON = 0;
+  HEAD = 1;
+  EYES = 2;
+  EARS = 3;
+  TOP = 4;
+  WRIST = 5;
+  FINGER = 6;
+  PANTS = 7;
+  SHOES = 8;
+}
+
+message ItemEffect {
+  float attack_buff = 1;
+  float will_buff = 2;
+  float additional_exp = 3;
+  int32 additional_coin = 4;
+  float item_probability_buff = 5;
+  float coin_probability_buff = 6;
+  int32 penalty_discount = 7;
+}
+
+message Item {
+  int64 id = 1;
+  ItemType type = 2;
+  string name = 3;
+  string description = 4;
+  optional ItemEffect effect = 5;
+}
+
+message GetItemsByIdsRequest {
+  repeated int64 ids = 1;
+  bool with_effect = 2;
+}
+
+message GetItemsResponse {
+  repeated Item items = 1;
+}
+
+service ItemsService {
+  rpc GetAllByIds(GetItemsByIdsRequest) returns(GetItemsResponse);
+  rpc GetByRandom(google.protobuf.Empty) returns(Item);
+}
+

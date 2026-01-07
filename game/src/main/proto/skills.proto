@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package org.levelyn.game;
+
+message SkillRequirement {
+  int32 min_level = 1;
+  float min_attack = 2;
+  float min_will = 3;
+}
+
+message SkillCondition {
+  enum Subject { MOB_HP = 0; }
+  enum Predicate { LT = 0; EQ = 1; GT = 2; LTE = 3; GTE = 5; }
+  Subject subject = 1;
+  Predicate predicate = 2;
+  float value = 3;
+}
+
+message SkillDamage {
+  optional float attack_frac = 1;
+  optional float mob_hp_frac = 2;
+}
+
+message SkillEffect {
+  optional SkillCondition condition = 1;
+  SkillDamage damage = 2;
+}
+
+message Skill {
+  int64 id = 1;
+  string name = 2;
+  string description = 3;
+  SkillRequirement requirement = 4;
+  optional SkillEffect effect = 5;
+}
+
+message GetSkillByIdsRequest {
+  repeated int64 ids = 1;
+  bool with_effect = 2;
+}
+
+message GetAllByRequirementRequest {
+  int32 level = 1;
+  float attack = 2;
+  float will = 3;
+}
+
+message GetSkillsResponse {
+  repeated Skill skills = 1;
+}
+
+service SkillsService {
+  rpc GetAllSkillsByIds(GetSkillByIdsRequest) returns(GetSkillsResponse);
+  rpc GetAllSkillsByRequirement(GetAllByRequirementRequest) returns(GetSkillsResponse);
+}

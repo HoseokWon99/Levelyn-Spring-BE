@@ -1,0 +1,18 @@
+package org.levelyn.avatar.infra.entity
+
+import org.levelyn.common.entity.MutableEntityBase
+import org.levelyn.common.types.UInteger
+import org.springframework.data.annotation.Id
+import org.springframework.data.relational.core.mapping.Column
+import org.springframework.data.relational.core.mapping.Table
+
+@Table("tiles")
+class TileEntity(
+    @Id
+    @Column("user_id")
+    val userId: Long,
+    @Column
+    var position: UInteger,
+) : MutableEntityBase() {
+    override val identifier: Long get() = userId
+}

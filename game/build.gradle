@@ -1,0 +1,54 @@
+plugins {
+    id 'java-library'
+    id 'com.google.protobuf' version '0.9.5'
+}
+
+description = 'game'
+
+ext {
+    grpcVersion = '1.76.0'
+    protobufVersion = '3.25.5'
+}
+
+dependencies {
+    api "com.google.protobuf:protobuf-java:${protobufVersion}"
+    api "io.grpc:grpc-services"
+    api "io.grpc:grpc-stub"
+    api "io.grpc:grpc-protobuf"
+    api "io.grpc:grpc-netty-shaded"
+}
+
+sourceSets {
+    main {
+        java {
+            // generated message classes
+            srcDir "$buildDir/generated/source/proto/main/java"
+            // generated gRPC stubs
+            srcDir "$buildDir/generated/source/proto/main/grpc"
+        }
+    }
+}
+
+protobuf {
+    protoc {
+        artifact = "com.google.protobuf:protoc:${protobufVersion}"
+    }
+
+    plugins {
+        // gRPC Java plugin
+        grpc {
+            artifact = "io.grpc:protoc-gen-grpc-java:${grpcVersion}"
+        }
+    }
+
+    generateProtoTasks {
+        all().each { task ->
+            task.plugins {
+                grpc {}
+            }
+            task.builtins {
+                java {}
+            }
+        }
+    }
+}
